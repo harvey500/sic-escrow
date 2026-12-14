@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+  <title>Task board · SIC Escrow</title>
+  <link rel="stylesheet" href="board.css">
+  <script defer src="board.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true" class="logo"></span>SIC <span>Escrow</span></div>
+  <div class="network"><i></i>Base mainnet <span>Read only</span></div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Task board</h1><p id="height">Reading Base mainnet…</p></div>
+    <div class="actions"><button id="rpc" aria-expanded="false" aria-controls="settings">RPC settings</button>
+    <button id="refresh" class="primary">↻ &nbsp; Refresh</button></div>
+  </div>
+  <form id="settings" hidden>
+    <label for="url">Public HTTPS endpoint</label>
+    <input id="url" type="url" autocomplete="off" required placeholder="https://…">
+    <button class="primary">Apply</button><button id="reset" type="button">Use default</button>
+    <small>No keys. This tab only. Fallbacks: base-rpc.publicnode.com and mainnet.base.org.</small>
+  </form>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <div class="metrics" aria-label="Current page totals">
+    <div><small>Tasks on page</small><b id="count">—</b></div>
+    <div><small>Open for work</small><b id="open">—</b></div>
+    <div><small>Posted · USDC</small><b id="posted">—</b></div>
+    <div><small>In escrow · USDC</small><b id="held">—</b></div>
+  </div>
+  <div class="toolbar">
+    <nav aria-label="Task groups" id="groups">
+      <button data-group="all" aria-pressed="true">All</button>
+      <button data-group="open" aria-pressed="false">Open</button>
+      <button data-group="active" aria-pressed="false">In progress</button>
+      <button data-group="closed" aria-pressed="false">Closed</button>
+    </nav>
+    <select id="status" aria-label="Filter current page by exact status"><option value="">Any status</option></select>
+  </div>
+  <section id="list" aria-label="Tasks" aria-busy="true"></section>
+  <div class="pagination"><span id="results"></span><div id="pages" hidden>
+    <button id="newer">← Newer</button> <button id="older">Older →</button>
+  </div></div>
+  <footer><div><strong id="version">SICEscrow</strong> <a id="contract" rel="noopener" target="_blank"></a></div>
+    <p>Posted is the original gross amount. In escrow is the remaining balance. A closed task can have a zero balance after settlement or refund. Neither amount represents a worker’s net earnings.</p>
+    <small id="source"></small>
+  </footer>
+</main>
+<template id="task">
+  <article>
+    <div class="summary">
+      <div class="identity"><strong></strong><span class="badge"></span></div>
+      <div class="amount"><b></b> USDC<small></small></div>
+      <div class="due"><time></time><small></small></div>
+      <a target="_blank" rel="noopener">BaseScan ↗</a>
+    </div>
+    <div class="people"><div>Poster <code></code></div><div>Worker <code></code></div></div>
+    <div class="spec">Spec hash <code></code></div>
+  </article>
+</template>
+</body></html>
